@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Start with an empty queue and read the input bits from left to right. If the queue is nonempty and its head equals the incoming bit, delete the head. Otherwise append the bit at the tail.",
+      "id": "greedy-queue-update",
+      "lean_fragment": "def HePostLimit.step : List Bool → Bool → List Bool\n  | [], bit => [bit]\n  | head :: tail, bit => if bit = head then tail else (head :: tail) ++ [bit]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q_n(w)$ be the probability that the final queue is $w$ for a uniform input among the $2^n$ binary words of length $n$.",
+      "id": "uniform-input-probability",
+      "lean_fragment": "noncomputable def HePostLimit.q (n : ℕ) (word : List Bool) : ℝ :=\n  (Nat.card {input : List.Vector Bool n // input.val.foldl HePostLimit.step [] = word} : ℝ) /\n    (2 : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here a run is a maximal block of equal bits. Determine the normalized greedy queue limit for each word $w\\in\\Sigma_2=\\{0^a1^b,1^a0^b\\mid a,b\\ge 0\\}$. The exponents in this word notation are nonnegative integers. If $w$ is nonempty, write $w=i^a(1-i)^b$ with $i\\in\\{0,1\\}$, $a\\ge 1$ and $b\\ge 0$.",
+      "id": "nonempty-word-domain",
+      "lean_fragment": "def HePostLimit.twoRuns (bit : Bool) (a b : ℕ) : List Bool :=\n  List.replicate a bit ++ List.replicate b (!bit)\n\n/-- He–Post, arXiv:2512.12077v1, Section 5, page 21, the question for all of Sigma₂. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun t : ℕ => HePostLimit.q (2 * t) [] / HePostLimit.q (2 * t) []) atTop (𝓝 (1 : ℝ)) ∧\n    ∀ (bit : Bool) (a b : ℕ), 0 < a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c(w)=\\lim_{t\\to\\infty}\\frac{q_{2t+a+b}(w)}{q_{2t}(\\epsilon)}",
+      "id": "fixed-word-normalization",
+      "lean_fragment": "Tendsto (fun t : ℕ =>\n        HePostLimit.q (2 * t + a + b) (HePostLimit.twoRuns bit a b) / HePostLimit.q (2 * t) [])\n        atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\sum_{h=0}^{\\infty}\\frac{h^{a-1}(h+1)^b}{(h+1)^a(h+2)^{b+1}}.",
+      "id": "series-value",
+      "lean_fragment": "(𝓝 (∑' h : ℕ, (h : ℝ) ^ (a - 1) * ((h : ℝ) + 1) ^ b /\n          (((h : ℝ) + 1) ^ a * ((h : ℝ) + 2) ^ (b + 1))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $t,h$ are nonnegative integers and powers have natural exponents, with $0^0=1$. The case $b=0$ gives the single-run words.",
+      "id": "natural-powers-and-single-run",
+      "lean_fragment": "∀ (bit : Bool) (a b : ℕ), 0 < a →\n      Tendsto (fun t : ℕ =>\n        HePostLimit.q (2 * t + a + b) (HePostLimit.twoRuns bit a b) / HePostLimit.q (2 * t) [])\n        atTop (𝓝 (∑' h : ℕ, (h : ℝ) ^ (a - 1) * ((h : ℝ) + 1) ^ b /\n          (((h : ℝ) + 1) ^ a * ((h : ℝ) + 2) ^ (b + 1))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the empty word $\\epsilon$, the value is\n$$\nc(\\epsilon)=\\lim_{t\\to\\infty}\\frac{q_{2t}(\\epsilon)}{q_{2t}(\\epsilon)}=1.\n$$",
+      "id": "empty-word-value",
+      "lean_fragment": "Tendsto (fun t : ℕ => HePostLimit.q (2 * t) [] / HePostLimit.q (2 * t) []) atTop (𝓝 (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-401b11a45895d49544e9c3ff953e9bfaecfb9aba",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a convergent series in the two run lengths for each nonempty queue and gives value one for the empty queue.",
+      "credit": "Xiaoyu He and Logan Post asked the general question. Trureturing proved the series and supplied the empty-return count used in the solution.",
+      "motivation": "The limiting probabilities of individual greedy queues can differ even for words of equal length. The general question asks how to compute each value.",
+      "statement": "Here a run is a maximal block of equal bits. Determine the normalized greedy queue limit for each word $w\\in\\Sigma_2=\\{0^a1^b,1^a0^b\\mid a,b\\ge 0\\}$. The exponents in this word notation are nonnegative integers. If $w$ is nonempty, write $w=i^a(1-i)^b$ with $i\\in\\{0,1\\}$, $a\\ge 1$ and $b\\ge 0$. Prove that the normalized limit exists for every such word and has the following value\n$$\nc(w)=\\lim_{t\\to\\infty}\\frac{q_{2t+a+b}(w)}{q_{2t}(\\epsilon)}\n=\\sum_{h=0}^{\\infty}\\frac{h^{a-1}(h+1)^b}{(h+1)^a(h+2)^{b+1}}.\n$$\nHere $t,h$ are nonnegative integers and powers have natural exponents, with $0^0=1$. The case $b=0$ gives the single-run words. For the empty word $\\epsilon$, the value is\n$$\nc(\\epsilon)=\\lim_{t\\to\\infty}\\frac{q_{2t}(\\epsilon)}{q_{2t}(\\epsilon)}=1.\n$$",
+      "title": "He–Post greedy queue limits for all binary words with at most two runs"
+    },
+    "zh": {
+      "contribution": "题目用两段的长度给出每个非空词的收敛级数，并给出空词的极限值一。",
+      "credit": "Xiaoyu He 和 Logan Post 提出一般问题。Trureturing 证明了级数公式，并给出求空词极限所用的计数。",
+      "motivation": "长度相同的词也可能有不同的归一化贪心队列极限。原文询问怎样确定每个词的极限值。",
+      "statement": "一段指由同一个位组成的极大连续块。求 $\\Sigma_2=\\{0^a1^b,1^a0^b\\mid a,b\\ge 0\\}$ 中每个词 $w$ 的归一化贪心队列极限。词的幂指数为非负整数。若 $w$ 非空，写成 $w=i^a(1-i)^b$，其中 $i\\in\\{0,1\\}$、$a\\ge 1$、$b\\ge 0$。证明全域上归一化极限均存在，非空词的值为\n$$\nc(w)=\\lim_{t\\to\\infty}\\frac{q_{2t+a+b}(w)}{q_{2t}(\\epsilon)}\n=\\sum_{h=0}^{\\infty}\\frac{h^{a-1}(h+1)^b}{(h+1)^a(h+2)^{b+1}}.\n$$\n这里 $t,h$ 是非负整数，幂的指数为自然数，且约定 $0^0=1$。$b=0$ 对应单段词。空词 $\\epsilon$ 的值为\n$$\nc(\\epsilon)=\\lim_{t\\to\\infty}\\frac{q_{2t}(\\epsilon)}{q_{2t}(\\epsilon)}=1.\n$$",
+      "title": "He–Post 两段以内二进制词的贪心队列极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-230255-5824-HePostGreedyQueueLimitsForWordsWithAtMostTwoRuns",
+  "review_scope": {
+    "boundary_cases": "Both bits and b=0 are included. A source presentation with zero first exponent and a positive second exponent is reparametrized as a single run. The empty word is explicit, and h=0 uses the natural power convention.",
+    "correspondence": {
+      "conclusion": "The Lean proposition specifies a real Tendsto limit for each normalized sequence, with the series for nonempty words and the value one for the empty word.",
+      "correspondence": "The list fold implements equation (2.1). Counting finite prefixes realizes the probability, and the endpoint construction has length a+b, giving the paper's numerator time and denominator.",
+      "definitions": "Section 2.1 defines the greedy update by a matching head, the empty initialization, fair prefix probabilities, and the set of binary words with at most two runs.",
+      "hypotheses": "The word is fixed before taking the limit. A nonempty word has either initial bit, a positive first-run length and a nonnegative second-run length.",
+      "reviewer": "site-review-i0B8uUMa8EiTccK_aHuqbvpnX3g1qiN0QV6mrsfZ9U4",
+      "scope": "The review covers the general question on all of Sigma₂. At the Conjecture 5.5 word 01 the series specializes to the sum of reciprocal squares starting at 2.",
+      "source_statement": "He–Post arXiv:2512.12077v1 §5 p. 21 defines the normalized limit for w in Sigma₂ and asks to describe c(w) more generally immediately after Conjecture 5.5."
+    },
+    "dependencies": "Target.lean imports Mathlib. The candidate pins Trureturing revision 4cd398eb543adf3da5e9ccb979124f8553f3e889 and uses tendsto_twoRuns and card_ending_empty with locked Mathlib central-binomial positivity.",
+    "domains": "Queue words are lists of Boolean bits. Time, both run lengths and the series index are natural numbers. Probabilities, the quotient and the limit lie in the reals.",
+    "nonvacuity": "Proposition 2.2 gives a positive empty-return probability at every even time. Each nonempty endpoint can be reached at time a+b+2 by reading the complementary bit, a copies of the leading bit, then b+1 copies of the complementary bit.",
+    "preparer": "site-publication-401b11a45895d49544e9c3ff953e9bfaecfb9aba",
+    "reviewer": "site-review-i0B8uUMa8EiTccK_aHuqbvpnX3g1qiN0QV6mrsfZ9U4",
+    "source_sha256": "d9fdc6fc1c22495f845cfed22e70b2d4b82f2a98f8e9819b8a8729033bd5c7c5",
+    "target_digest": "65936f63096a14479b557be39d4f68e3c662c8fbf74a44a9d1701318ca7c37b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiaoyu He",
+      "Logan Post"
+    ],
+    "locator": "arXiv version 1, Section 5, page 21. The paragraph defining the normalized limit and the unnumbered general question immediately after Conjecture 5.5.",
+    "path": "README.md",
+    "prior_credit": "Trureturing's tendsto_twoRuns gives the exact series for both leading bits and every positive first run and nonnegative second run. Its card_ending_empty gives the empty-return count, whose positivity yields the empty-word value one.",
+    "revision": "401b11a45895d49544e9c3ff953e9bfaecfb9aba",
+    "sha256": "d9fdc6fc1c22495f845cfed22e70b2d4b82f2a98f8e9819b8a8729033bd5c7c5"
+  },
+  "source_digest": "d9fdc6fc1c22495f845cfed22e70b2d4b82f2a98f8e9819b8a8729033bd5c7c5",
+  "sources": {
+    "README.md": {
+      "sha256": "d9fdc6fc1c22495f845cfed22e70b2d4b82f2a98f8e9819b8a8729033bd5c7c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\n/-- The greedy queue deletes a matching head and otherwise appends the incoming bit. -/\ndef HePostLimit.step : List Bool → Bool → List Bool\n  | [], bit => [bit]\n  | head :: tail, bit => if bit = head then tail else (head :: tail) ++ [bit]\n\n/-- The probability of ending at `word` from an empty queue under uniform length-`n` input. -/\nnoncomputable def HePostLimit.q (n : ℕ) (word : List Bool) : ℝ :=\n  (Nat.card {input : List.Vector Bool n // input.val.foldl HePostLimit.step [] = word} : ℝ) /\n    (2 : ℝ) ^ n\n\n/-- The nonempty words in the question have a positive first run and an optional second run. -/\ndef HePostLimit.twoRuns (bit : Bool) (a b : ℕ) : List Bool :=\n  List.replicate a bit ++ List.replicate b (!bit)\n\n/-- He–Post, arXiv:2512.12077v1, Section 5, page 21, the question for all of Sigma₂. -/\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun t : ℕ => HePostLimit.q (2 * t) [] / HePostLimit.q (2 * t) []) atTop (𝓝 (1 : ℝ)) ∧\n    ∀ (bit : Bool) (a b : ℕ), 0 < a →\n      Tendsto (fun t : ℕ =>\n        HePostLimit.q (2 * t + a + b) (HePostLimit.twoRuns bit a b) / HePostLimit.q (2 * t) [])\n        atTop (𝓝 (∑' h : ℕ, (h : ℝ) ^ (a - 1) * ((h : ℝ) + 1) ^ b /\n          (((h : ℝ) + 1) ^ a * ((h : ℝ) + 2) ^ (b + 1))))\n",
+    "state": "preparing",
+    "target_digest": "65936f63096a14479b557be39d4f68e3c662c8fbf74a44a9d1701318ca7c37b2"
+  },
+  "target_id": "proposition"
+}
