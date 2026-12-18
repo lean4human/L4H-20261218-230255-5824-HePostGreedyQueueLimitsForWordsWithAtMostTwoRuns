@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-230255-5824-HePostGreedyQueueLimitsForWordsWithAtMostTwoRuns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "65936f63096a14479b557be39d4f68e3c662c8fbf74a44a9d1701318ca7c37b2",
+      "source": {
+        "revision": "a247daed091f2eb3f222c237fceba725138be52f",
+        "path": "README.md",
+        "sha256": "a6ffc76aa76a635df4a42264c0dce9c514d64c1da158d3ffebe14f77c88e8d88",
+        "authors": [
+          "Xiaoyu He",
+          "Logan Post"
+        ],
+        "locator": "arXiv version 1, Section 5, page 21. The paragraph defining the normalized limit and the unnumbered general question immediately after Conjecture 5.5.",
+        "prior_credit": "Trureturing's tendsto_twoRuns gives the exact series for both leading bits and every positive first run and nonnegative second run. Its card_ending_empty gives the empty-return count, whose positivity yields the empty-word value one."
+      },
+      "reading": {
+        "en": {
+          "statement": "Here a run is a maximal block of equal bits. Determine the normalized greedy queue limit for each word $w\\in\\Sigma_2=\\{0^a1^b,1^a0^b\\mid a,b\\ge 0\\}$. The exponents in this word notation are nonnegative integers. If $w$ is nonempty, write $w=i^a(1-i)^b$ with $i\\in\\{0,1\\}$, $a\\ge 1$ and $b\\ge 0$. Prove that the normalized limit exists for every such word and has the following value\n$$\nc(w)=\\lim_{t\\to\\infty}\\frac{q_{2t+a+b}(w)}{q_{2t}(\\epsilon)}\n=\\sum_{h=0}^{\\infty}\\frac{h^{a-1}(h+1)^b}{(h+1)^a(h+2)^{b+1}}.\n$$\nHere $t,h$ are nonnegative integers and powers have natural exponents, with $0^0=1$. The case $b=0$ gives the single-run words. For the empty word $\\epsilon$, the value is\n$$\nc(\\epsilon)=\\lim_{t\\to\\infty}\\frac{q_{2t}(\\epsilon)}{q_{2t}(\\epsilon)}=1.\n$$",
+          "title": "He–Post greedy queue limits for all binary words with at most two runs",
+          "value": "The series determines the limit for each fixed word from its two run lengths. The formulation also gives the single-run and empty-word values and fixes the probability normalization."
+        },
+        "zh": {
+          "statement": "一段指由同一个位组成的极大连续块。求 $\\Sigma_2=\\{0^a1^b,1^a0^b\\mid a,b\\ge 0\\}$ 中每个词 $w$ 的归一化贪心队列极限。词的幂指数为非负整数。若 $w$ 非空，写成 $w=i^a(1-i)^b$，其中 $i\\in\\{0,1\\}$、$a\\ge 1$、$b\\ge 0$。证明全域上归一化极限均存在，非空词的值为\n$$\nc(w)=\\lim_{t\\to\\infty}\\frac{q_{2t+a+b}(w)}{q_{2t}(\\epsilon)}\n=\\sum_{h=0}^{\\infty}\\frac{h^{a-1}(h+1)^b}{(h+1)^a(h+2)^{b+1}}.\n$$\n这里 $t,h$ 是非负整数，幂的指数为自然数，且约定 $0^0=1$。$b=0$ 对应单段词。空词 $\\epsilon$ 的值为\n$$\nc(\\epsilon)=\\lim_{t\\to\\infty}\\frac{q_{2t}(\\epsilon)}{q_{2t}(\\epsilon)}=1.\n$$",
+          "title": "He–Post 两段以内二进制词的贪心队列极限",
+          "value": "级数按两段的长度给出每个固定词的极限值。形式化也给出单段词和空词的值，并明确概率的归一化方式。"
+        }
+      }
+    }
+  }
 }
