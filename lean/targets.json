@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "65936f63096a14479b557be39d4f68e3c662c8fbf74a44a9d1701318ca7c37b2",
       "source": {
-        "revision": "a247daed091f2eb3f222c237fceba725138be52f",
+        "revision": "401b11a45895d49544e9c3ff953e9bfaecfb9aba",
         "path": "README.md",
-        "sha256": "a6ffc76aa76a635df4a42264c0dce9c514d64c1da158d3ffebe14f77c88e8d88",
+        "sha256": "d9fdc6fc1c22495f845cfed22e70b2d4b82f2a98f8e9819b8a8729033bd5c7c5",
         "authors": [
           "Xiaoyu He",
           "Logan Post"
