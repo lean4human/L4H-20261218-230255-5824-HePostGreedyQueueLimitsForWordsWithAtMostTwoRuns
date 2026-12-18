@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty list becomes a singleton. A match at the sole element returns empty. A mismatch at a singleton appends a second element.",
+      "clause": "greedy-queue-update",
+      "conclusion": "The two nonempty branches and the empty branch produce the greedy update given by equation (2.1) and the buffer-thread definition.",
+      "definitions": "The list constructor denotes a head and its tail. Returning the tail deletes the head, and concatenation adds the bit at the back.",
+      "dependencies": "The step uses list operations and Boolean equality on the incoming bit. The q definition supplies the input order and starting list.",
+      "hypotheses": "The comparison is available when the list has a head. Empty initialization is supplied by the left fold in q.",
+      "nonvacuity": "Starting with an empty list, processing first false and then false appends and then deletes that bit.",
+      "quantifiers": "Each input bit acts once on the current Boolean queue, with no restriction on the queue passed to the step.",
+      "scope_and_credit": "He and Post specify the greedy operation in §2.1. The pinned Trureturing step has exactly the same equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input length zero the only vector is empty and the fold returns the empty queue, giving q_0(empty) equal to one.",
+      "clause": "uniform-input-probability",
+      "conclusion": "The real endpoint count divided by 2 to the power n is the paper's q_n(w) under the uniform prefix law.",
+      "definitions": "The left fold starts at the empty list and the resulting endpoint event has Nat.card many equally likely input vectors.",
+      "dependencies": "The definition depends on the greedy step, length-indexed Boolean lists, Nat.card and the real natural power of two.",
+      "hypotheses": "Uniform binary prefixes assign probability 2 to the power minus n to each length-n input, regardless of the stream length beyond n.",
+      "nonvacuity": "The count is over a finite type and the denominator is strictly positive for every natural n, including zero.",
+      "quantifiers": "For each natural input length n and each endpoint word, the subtype ranges over all Boolean vectors of length n that end at that word.",
+      "scope_and_credit": "The probability law is from He–Post §2.1. Pinned q unfolds Ending and run to count the same inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A presentation with zero first length and positive second length is a single run of the opposite bit. Both lengths zero yield empty.",
+      "clause": "nonempty-word-domain",
+      "conclusion": "The displayed family spans every nonempty member of Sigma₂, and the other conjunct supplies the empty member.",
+      "definitions": "The endpoint concatenates a copies of the selected bit with b copies of its complement, so distinct consecutive blocks have opposite colors.",
+      "dependencies": "The natural lengths and Bool negation give the word construction. The two list replications have total length a+b.",
+      "hypotheses": "Positivity of the first length is exactly the availability of a leading run for a nonempty word. The optional second length can be zero.",
+      "nonvacuity": "The parameters true, one, and zero describe the one-letter word 1. Taking b positive gives genuine two-run words for either leading bit.",
+      "quantifiers": "The universal quantifier takes both Bool values and all natural run lengths, with the one restriction that the first length is positive.",
+      "scope_and_credit": "He and Post define Sigma₂ in §2.1. The general question on p. 21 uses the entire set, including its boundary words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index works for both even and odd word lengths. With b zero, it becomes 2t+a and still uses the same denominator.",
+      "clause": "fixed-word-normalization",
+      "conclusion": "Lean Tendsto with atTop and a real neighborhood is convergence of the sequence defined in the source for the fixed endpoint.",
+      "definitions": "The numerator is the actual endpoint probability after 2t+a+b inputs, and the denominator is the empty-endpoint probability after 2t inputs.",
+      "dependencies": "The correspondence uses the q definition, length of a concatenation and Proposition 2.2 for positivity of the denominator.",
+      "hypotheses": "For a nonempty word, a+b equals its length. Because each step changes length by one, the numerator index has the correct parity.",
+      "nonvacuity": "The empty-return count is at least one at every denominator index. For instance, t consecutive equal-bit pairs always return to empty.",
+      "quantifiers": "The leading bit and run lengths are fixed outside the function of t. The limit runs through natural t at atTop.",
+      "scope_and_credit": "The ratio is He and Post's p. 21 normalization. The pinned theorem retains the probability factors at both input lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a=b=1 the term is 1/(h+2)². With a=1 and b=0 it is 1/((h+1)(h+2)), whose sum is one.",
+      "clause": "series-value",
+      "conclusion": "The limit equals the explicit convergent series in the frozen manuscript, with natural exponents a−1, b, a, and b+1.",
+      "definitions": "The real numerator uses h to the power a−1 and h+1 to the power b. The denominator multiplies the powers with bases h+1 and h+2.",
+      "dependencies": "The upstream stage-law summation gives the term, and the excursion-stage proof identifies its convergent sum with the normalized renewal limit.",
+      "hypotheses": "The positive first length makes a−1 the ordinary natural predecessor. The denominator bases are positive throughout the index set.",
+      "nonvacuity": "Each summand is bounded by 1/((h+1)(h+2)). The tail beyond N is at most 1/(N+2), which gives a finite approximation at any precision.",
+      "quantifiers": "For each fixed pair a and b the infinite sum index h runs over all naturals, starting at zero, with a summand that is independent of the leading bit.",
+      "scope_and_credit": "He and Post asked for the general value. Trureturing's pinned tendsto_twoRuns proves this exact series for every allowed nonempty endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h=0 and a=1, h^(a−1) is 0^0=1 and the term is 2 to the power −(b+1). At h=0 and a>1 the term vanishes.",
+      "clause": "natural-powers-and-single-run",
+      "conclusion": "The same limit formula covers all monochromatic words and includes the h=0 contribution through the natural-power operation.",
+      "definitions": "Real bases are raised to natural exponents. In particular b=0 gives a zeroth power where it occurs and an empty second block.",
+      "dependencies": "The natural power convention is supplied by Mathlib. The exact pinned theorem has hypothesis 0<a and no further condition on b.",
+      "hypotheses": "The assumption 0<a gives a genuine first run, while Bool supplies either color. Natural b includes zero by its type.",
+      "nonvacuity": "The single-run case at a=1 and b=0 has value one by telescoping, and both single-bit endpoints realize this case.",
+      "quantifiers": "The time t, sum index h, and both lengths are natural numbers. Among the lengths, only a is required to be positive.",
+      "scope_and_credit": "The source's Sigma₂ includes words with one run. Trureturing's proof explicitly retains all of them in the universal theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the unique empty input returns to empty with probability one, and the same ratio identity holds for positive t.",
+      "clause": "empty-word-value",
+      "conclusion": "Each quotient equals one, making the natural sequence constant with real limit one.",
+      "definitions": "The numerator and denominator both use q at the empty list after 2t bits, giving the normalized sequence for the empty word.",
+      "dependencies": "The candidate uses card_ending_empty and locked Mathlib central-binomial positivity before applying div_self and the constant limit.",
+      "hypotheses": "The count of returns to empty after 2t bits is the central binomial coefficient, so each divisor is positive.",
+      "nonvacuity": "The matching-pair input witnesses at least one return for every t. Thus the ratios are ordinary divisions by nonzero reals.",
+      "quantifiers": "The first conjunct takes the natural sequence indexed by every t for the one endpoint that has zero length.",
+      "scope_and_credit": "He and Post's Proposition 2.2 already supplies the empty-return law. The candidate proves this branch using the pinned count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a7cf54b39ed5b5cac20ff63e52881bbfd1de448ec4866c497659928679156a2",
+  "repository": "lean4human/L4H-20261218-230255-5824-HePostGreedyQueueLimitsForWordsWithAtMostTwoRuns",
+  "reviewer_operation": "site-review-i0B8uUMa8EiTccK_aHuqbvpnX3g1qiN0QV6mrsfZ9U4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper defines the sequence for every fixed word in Sigma₂ and asks for its general value. The frozen statement partitions that set into the empty word and all nonempty words with either leading bit, positive first-run length and arbitrary second-run length. Its finite-prefix law gives the same q, and its time shift is the endpoint length. The explicit series determines the value with the tail beyond index N at most 1/(N+2). The fixed upstream declaration proves convergence to that series, and positivity of the central-binomial empty count yields exactly one in the remaining case.",
+  "source_digest": "d9fdc6fc1c22495f845cfed22e70b2d4b82f2a98f8e9819b8a8729033bd5c7c5",
+  "target_id": "proposition"
+}

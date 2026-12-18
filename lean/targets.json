@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "65936f63096a14479b557be39d4f68e3c662c8fbf74a44a9d1701318ca7c37b2",
-      "source": {
-        "revision": "401b11a45895d49544e9c3ff953e9bfaecfb9aba",
-        "path": "README.md",
-        "sha256": "d9fdc6fc1c22495f845cfed22e70b2d4b82f2a98f8e9819b8a8729033bd5c7c5",
-        "authors": [
-          "Xiaoyu He",
-          "Logan Post"
-        ],
-        "locator": "arXiv version 1, Section 5, page 21. The paragraph defining the normalized limit and the unnumbered general question immediately after Conjecture 5.5.",
-        "prior_credit": "Trureturing's tendsto_twoRuns gives the exact series for both leading bits and every positive first run and nonnegative second run. Its card_ending_empty gives the empty-return count, whose positivity yields the empty-word value one."
-      },
       "reading": {
         "en": {
           "statement": "Here a run is a maximal block of equal bits. Determine the normalized greedy queue limit for each word $w\\in\\Sigma_2=\\{0^a1^b,1^a0^b\\mid a,b\\ge 0\\}$. The exponents in this word notation are nonnegative integers. If $w$ is nonempty, write $w=i^a(1-i)^b$ with $i\\in\\{0,1\\}$, $a\\ge 1$ and $b\\ge 0$. Prove that the normalized limit exists for every such word and has the following value\n$$\nc(w)=\\lim_{t\\to\\infty}\\frac{q_{2t+a+b}(w)}{q_{2t}(\\epsilon)}\n=\\sum_{h=0}^{\\infty}\\frac{h^{a-1}(h+1)^b}{(h+1)^a(h+2)^{b+1}}.\n$$\nHere $t,h$ are nonnegative integers and powers have natural exponents, with $0^0=1$. The case $b=0$ gives the single-run words. For the empty word $\\epsilon$, the value is\n$$\nc(\\epsilon)=\\lim_{t\\to\\infty}\\frac{q_{2t}(\\epsilon)}{q_{2t}(\\epsilon)}=1.\n$$",
@@ -36,7 +23,44 @@
           "title": "He–Post 两段以内二进制词的贪心队列极限",
           "value": "级数按两段的长度给出每个固定词的极限值。形式化也给出单段词和空词的值，并明确概率的归一化方式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both bits and b=0 are included. A source presentation with zero first exponent and a positive second exponent is reparametrized as a single run. The empty word is explicit, and h=0 uses the natural power convention.",
+        "correspondence": {
+          "conclusion": "The Lean proposition specifies a real Tendsto limit for each normalized sequence, with the series for nonempty words and the value one for the empty word.",
+          "correspondence": "The list fold implements equation (2.1). Counting finite prefixes realizes the probability, and the endpoint construction has length a+b, giving the paper's numerator time and denominator.",
+          "definitions": "Section 2.1 defines the greedy update by a matching head, the empty initialization, fair prefix probabilities, and the set of binary words with at most two runs.",
+          "hypotheses": "The word is fixed before taking the limit. A nonempty word has either initial bit, a positive first-run length and a nonnegative second-run length.",
+          "reviewer": "site-review-i0B8uUMa8EiTccK_aHuqbvpnX3g1qiN0QV6mrsfZ9U4",
+          "scope": "The review covers the general question on all of Sigma₂. At the Conjecture 5.5 word 01 the series specializes to the sum of reciprocal squares starting at 2.",
+          "source_statement": "He–Post arXiv:2512.12077v1 §5 p. 21 defines the normalized limit for w in Sigma₂ and asks to describe c(w) more generally immediately after Conjecture 5.5."
+        },
+        "dependencies": "Target.lean imports Mathlib. The candidate pins Trureturing revision 4cd398eb543adf3da5e9ccb979124f8553f3e889 and uses tendsto_twoRuns and card_ending_empty with locked Mathlib central-binomial positivity.",
+        "domains": "Queue words are lists of Boolean bits. Time, both run lengths and the series index are natural numbers. Probabilities, the quotient and the limit lie in the reals.",
+        "evidence": {
+          "audit_sha256": "1d96a02bac446409972e27954e7185f8d1548d05cd76d0e72e8cf499544033fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a7cf54b39ed5b5cac20ff63e52881bbfd1de448ec4866c497659928679156a2"
+        },
+        "nonvacuity": "Proposition 2.2 gives a positive empty-return probability at every even time. Each nonempty endpoint can be reached at time a+b+2 by reading the complementary bit, a copies of the leading bit, then b+1 copies of the complementary bit.",
+        "preparer": "site-publication-401b11a45895d49544e9c3ff953e9bfaecfb9aba",
+        "reviewer": "site-review-i0B8uUMa8EiTccK_aHuqbvpnX3g1qiN0QV6mrsfZ9U4",
+        "source_sha256": "d9fdc6fc1c22495f845cfed22e70b2d4b82f2a98f8e9819b8a8729033bd5c7c5",
+        "target_digest": "65936f63096a14479b557be39d4f68e3c662c8fbf74a44a9d1701318ca7c37b2"
+      },
+      "source": {
+        "authors": [
+          "Xiaoyu He",
+          "Logan Post"
+        ],
+        "locator": "arXiv version 1, Section 5, page 21. The paragraph defining the normalized limit and the unnumbered general question immediately after Conjecture 5.5.",
+        "path": "README.md",
+        "prior_credit": "Trureturing's tendsto_twoRuns gives the exact series for both leading bits and every positive first run and nonnegative second run. Its card_ending_empty gives the empty-return count, whose positivity yields the empty-word value one.",
+        "revision": "401b11a45895d49544e9c3ff953e9bfaecfb9aba",
+        "sha256": "d9fdc6fc1c22495f845cfed22e70b2d4b82f2a98f8e9819b8a8729033bd5c7c5"
+      },
+      "state": "ready",
+      "target_digest": "65936f63096a14479b557be39d4f68e3c662c8fbf74a44a9d1701318ca7c37b2"
     }
   }
 }
